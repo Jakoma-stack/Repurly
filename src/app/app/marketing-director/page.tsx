@@ -1,3 +1,4 @@
+import { FridayReview } from './friday-review';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { requireWorkspaceSession, requireWorkspaceRole } from '@/lib/auth/workspace';
 import { requirePaidWorkspaceAccess } from '@/lib/billing/workspace-billing';
@@ -51,6 +52,12 @@ export default async function MarketingDirectorPage({ searchParams }: {
           <a href="/app/content" className="underline">Content studio</a>
         </div>
       </section>
+      {ownerPilot && session.role === 'owner' && selected?.slug === 'period-close-workbench' && !eligibility ? (
+        <FridayReview
+          ukDay={new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/London' }).format(new Date())}
+          objective={current && saved ? saved.plan.objective : null}
+        />
+      ) : null}
       {notice ? <div role="status" className="rounded-2xl border border-slate-200 bg-white p-4 text-sm">{notice}</div> : null}
       <section className="grid gap-5 lg:grid-cols-[1fr_2fr]">
         <Card>
